@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arjun Trend Box - Gaming videos, gameplay highlights and gaming updates.">
+  <title>Arjun Trend Box | Gaming</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --panel: #111827;
+      --panel-2: #172033;
+      --text: #f5f7ff;
+      --muted: #aab4c8;
+      --accent: #8b5cf6;
+      --accent-2: #22d3ee;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 18px 50px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 80% 5%, rgba(34,211,238,.12), transparent 28rem),
+        radial-gradient(circle at 10% 25%, rgba(139,92,246,.16), transparent 30rem),
+        var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(8,11,20,.82); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: 1.08rem; font-weight: 900; letter-spacing: .3px; }
+    .brand span { color: var(--accent-2); }
+    .links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .94rem; }
+    .links a:hover { color: white; }
+    .menu-btn { display: none; background: transparent; border: 1px solid var(--line); color: white; border-radius: 10px; padding: 7px 11px; }
+    .hero { padding: 76px 0 58px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--accent-2); font-size: .8rem; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5.3rem); line-height: 1.02; margin: 15px 0 18px; letter-spacing: -2px; }
+    h1 .gradient { background: linear-gradient(90deg, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); max-width: 590px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line); font-weight: 800; transition: transform .2s, filter .2s; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .primary { background: linear-gradient(110deg, var(--accent), #5b7cfa); border: 0; color: white; }
+    .secondary { background: rgba(255,255,255,.04); }
+    .hero-art {
+      min-height: 330px; border: 1px solid rgba(255,255,255,.13); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(139,92,246,.28), rgba(34,211,238,.10)),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.025) 18px 20px), #111827;
+      box-shadow: var(--shadow); display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; width: 290px; height: 290px; }
+    .hero-art:after { width: 390px; height: 390px; }
+    .controller { font-size: clamp(6rem, 16vw, 9rem); filter: drop-shadow(0 15px 25px rgba(0,0,0,.4)); z-index: 1; }
+    .art-tag { position: absolute; bottom: 22px; right: 22px; background: rgba(8,11,20,.7); border: 1px solid var(--line); padding: 8px 12px; border-radius: 10px; color: #dbeafe; font-size: .82rem; }
+    section { padding: 54px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 24px; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0; letter-spacing: -.7px; }
+    .sub { color: var(--muted); margin: 6px 0 0; }
+    .game-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .search { min-width: min(100%, 250px); flex: 1; background: var(--panel); color: white; border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; outline: none; }
+    .search:focus { border-color: var(--accent-2); }
+    .filter { background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 11px; padding: 9px 13px; cursor: pointer; }
+    .filter.active { color: white; border-color: var(--accent); background: rgba(139,92,246,.2); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: linear-gradient(160deg, rgba(23,32,51,.96), rgba(17,24,39,.96)); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+    .thumb { height: 150px; display: grid; place-items: center; font-size: 3.5rem; background: linear-gradient(135deg, rgba(139,92,246,.32), rgba(34,211,238,.16)); }
+    .card-body { padding: 17px; }
+    .tag { color: var(--accent-2); font-size: .75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    h3 { margin: 5px 0 7px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .empty { display: none; color: var(--muted); padding: 22px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; }
+    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .feature-box { padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: rgba(17,24,39,.78); }
+    .feature-box .big { font-size: 2rem; }
+    .feature-box p { color: var(--muted); margin-bottom: 0; }
+    .cta { text-align: center; padding: 42px 24px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(120deg, rgba(139,92,246,.2), rgba(34,211,238,.10)); }
+    .cta p { color: var(--muted); max-width: 600px; margin: 10px auto 22px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    footer .foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 52px; }
+      .hero-art { min-height: 230px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .menu-btn { display: block; }
+      .links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 16px 22px; background: #0d1321; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .links.open { display: flex; }
+      .section-head { display: block; }
+      .grid, .feature { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1.4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">ARJUN <span>TREND BOX</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें" aria-expanded="false">☰</button>
+      <nav class="links" id="navLinks">
+        <a href="#home">होम</a><a href="#games">गेमिंग</a><a href="#videos">वीडियो</a><a href="#about">हमारे बारे में</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">🎮 Gaming • Gameplay • Updates</div>
+        <h1>Welcome to<br><span class="gradient">Arjun Trend Box</span></h1>
+        <p class="lead">गेमिंग की दुनिया में आपका स्वागत है। यहाँ मिलेंगे gameplay highlights, मज़ेदार gaming moments और नए वीडियो की जानकारी।</p>
+        <div class="actions">
+          <a class="btn primary" href="#games">गेमिंग देखें <span>→</span></a>
+          <a class="btn secondary" href="#videos">वीडियो सेक्शन</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Gaming controller illustration">
+        <div class="controller">🎮</div>
+        <div class="art-tag">PLAY • EXPLORE • ENJOY</div>
+      </div>
+    </div>
+
+    <section class="wrap" id="games">
+      <div class="section-head">
+        <div><div class="eyebrow">Explore</div><h2>Gaming Zone</h2><p class="sub">अपनी पसंद का गेम खोजें।</p></div>
+      </div>
+      <div class="game-tools">
+        <input class="search" id="gameSearch" type="search" placeholder="गेम खोजें..." aria-label="गेम खोजें">
+        <button class="filter active" data-filter="all">सभी</button>
+        <button class="filter" data-filter="action">Action</button>
+        <button class="filter" data-filter="driving">Driving</button>
+        <button class="filter" data-filter="casual">Casual</button>
+      </div>
+      <div class="grid" id="gameGrid">
+        <article class="card" data-category="action" data-name="battle arena action gameplay">
+          <div class="thumb">⚔️</div><div class="card-body"><div class="tag">Action</div><h3>Battle Arena</h3><p>Action गेमप्ले और मुकाबले के highlights।</p></div>
+        </article>
+        <article class="card" data-category="driving" data-name="car parking driving simulator">
+          <div class="thumb">🚗</div><div class="card-body"><div class="tag">Driving</div><h3>Car Parking</h3><p>धीरे-धीरे ड्राइविंग और parking challenges।</p></div>
+        </article>
+        <article class="card" data-category="casual" data-name="fun casual game">
+          <div class="thumb">🧩</div><div class="card-body"><div class="tag">Casual</div><h3>Fun Games</h3><p>हल्के-फुल्के गेम और मज़ेदार moments।</p></div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">इस नाम से कोई गेम नहीं मिला। दूसरा नाम खोजें।</div>
+    </section>
+
+    <section class="wrap" id="videos">
+      <div class="section-head"><div><div class="eyebrow">Watch</div><h2>Latest Videos</h2><p class="sub">यहाँ अपने YouTube वीडियो के लिंक जोड़ें।</p></div></div>
+      <div class="feature">
+        <div class="feature-box"><div class="big">▶️</div><h3>Gameplay Videos</h3><p>अपने नए gameplay वीडियो का लिंक यहाँ जोड़ सकते हैं।</p></div>
+        <div class="feature-box"><div class="big">🏆</div><h3>Highlights & Shorts</h3><p>अपने सबसे अच्छे gaming moments और Shorts दिखाएँ।</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="cta">
+        <div class="eyebrow">About the channel</div>
+        <h2>यह है Arjun Trend Box</h2>
+        <p>यह वेबसाइट Arjun Trend Box के gaming content के लिए बनाई गई है। नए वीडियो, गेमिंग अपडेट और highlights के लिए इस पेज पर वापस आएँ।</p>
+        <a class="btn primary" href="#home">ऊपर जाएँ ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><span>© <span id="year"></span> Arjun Trend Box</span><span>Made for gaming fans</span></div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const search = document.getElementById('gameSearch');
+    const cards = [...document.querySelectorAll('#gameGrid .card')];
+    const filters = [...document.querySelectorAll('.filter')];
+    const empty = document.getElementById('emptyState');
+    let activeFilter = 'all';
+
+    function updateGames() {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesSearch = card.dataset.name.includes(query) || card.innerText.toLowerCase().includes(query);
+        const show = matchesCategory && matchesSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    search.addEventListener('input', updateGames);
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      activeFilter = button.dataset.filter;
+      updateGames();
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
